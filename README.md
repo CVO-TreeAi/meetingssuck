@@ -1,36 +1,163 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meeting Cost Calculator
+
+A mobile-optimized web application that tracks meeting costs by calculating attendee hourly rates, provides efficiency metrics, and suggests cost-saving alternatives with meeting planning capabilities.
+
+## Tech Stack
+
+- **Frontend**: Next.js 14 with TypeScript
+- **Styling**: Tailwind CSS with shadcn/ui components
+- **Database**: Convex.dev (reactive database)
+- **Authentication**: Clerk
+- **Deployment**: Vercel
+
+## Features
+
+### Phase 1 (Completed)
+- ✅ Next.js project with TypeScript and Tailwind CSS
+- ✅ Clerk authentication integration
+- ✅ Convex database setup with schemas
+- ✅ Basic layout and navigation structure
+- ✅ shadcn/ui component library
+- ✅ Meeting creation flow
+- ✅ Dashboard with meeting overview
+- ✅ Attendee selection with cost calculation
+
+### Phase 2 (Next Steps)
+- [ ] Live meeting cost tracking
+- [ ] Real-time cost updates during meetings
+- [ ] Meeting templates system
+- [ ] Analytics dashboard with charts
+- [ ] Team management functionality
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+
+- npm or yarn
+- Convex account
+- Clerk account
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd meeting-cost-calculator
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+
+   Copy `.env.local.example` to `.env.local` and fill in your credentials:
+
+   ```bash
+   # Convex
+   CONVEX_DEPLOYMENT=your-convex-deployment-url
+   NEXT_PUBLIC_CONVEX_URL=your-convex-url
+
+   # Clerk
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your-clerk-publishable-key
+   CLERK_SECRET_KEY=your-clerk-secret-key
+   NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+   NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/dashboard
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/dashboard
+   ```
+
+4. **Set up Convex**
+   ```bash
+   npx convex dev
+   ```
+   Follow the prompts to connect to your Convex deployment.
+
+5. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+6. **Open your browser**
+
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## Project Structure
+
+```
+src/
+├── app/                    # App Router pages
+│   ├── (auth)/            # Authentication pages
+│   ├── (dashboard)/       # Protected dashboard pages
+│   └── globals.css        # Global styles
+├── components/            # Reusable components
+│   ├── ui/               # shadcn/ui components
+│   ├── layout/           # Layout components
+│   └── meeting/          # Meeting-specific components
+├── lib/                  # Utility functions
+└── middleware.ts         # Clerk authentication middleware
+
+convex/                   # Convex backend
+├── schema.ts            # Database schema
+├── organizations.ts     # Organization queries/mutations
+├── users.ts            # User queries/mutations
+└── meetings.ts         # Meeting queries/mutations
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Components
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Meeting Creation Flow
+- **MeetingForm**: Complete form for creating meetings
+- **AttendeeSelector**: Multi-select component for choosing attendees
+- Cost calculation based on hourly rates and duration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Layout System
+- **DashboardLayout**: Main layout with sidebar navigation
+- **Navigation**: Desktop and mobile navigation components
+- **Header**: Top header with user profile
 
-## Learn More
+### Database Schema
+- **Organizations**: Company/team data
+- **Users**: Team member profiles with hourly rates
+- **Meetings**: Meeting data with cost tracking
+- **Meeting Attendees**: Junction table for meeting participants
 
-To learn more about Next.js, take a look at the following resources:
+## Development Guidelines
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding New Features
+1. Create components in appropriate directories
+2. Use TypeScript for type safety
+3. Follow existing patterns for styling with Tailwind CSS
+4. Add Convex queries/mutations for data operations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Code Style
+- Use TypeScript strict mode
+- Follow existing naming conventions
+- Implement responsive design (mobile-first)
+- Use shadcn/ui components when possible
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Vercel Deployment
+1. Connect your repository to Vercel
+2. Set environment variables in Vercel dashboard
+3. Deploy automatically on push to main branch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Environment Variables for Production
+- Set all variables from `.env.local` in your hosting platform
+- Ensure Convex deployment is configured for production
+- Update Clerk settings for production domain
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
